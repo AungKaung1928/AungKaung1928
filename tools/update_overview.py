@@ -2,7 +2,8 @@
 
 usage: gh api --paginate "users/<owner>/repos?per_page=100&type=owner" | jq -s 'add' \
          | python3 tools/update_overview.py README.md
-Input: JSON list of GitHub repo objects. Forks, private repos and the profile repo are left out.
+Input: JSON list of GitHub repo objects. Forks and private repos are left out (same count as the site's repos.json);
+the profile repo counts but is not linked.
 Exit 0 and no write when the block is already current.
 """
 import json
@@ -13,9 +14,10 @@ SHOWN = 6
 
 
 def block(repos, owner):
-    repos = [r for r in repos if not r["fork"] and not r["private"] and r["name"] != owner]
+    repos = [r for r in repos if not r["fork"] and not r["private"]]
     stars = sum(r["stargazers_count"] for r in repos)
-    recent = sorted(repos, key=lambda r: r["pushed_at"], reverse=True)[:SHOWN]
+    projects = [r for r in repos if r["name"] != owner]  # the profile repo itself is not a project
+    recent = sorted(projects, key=lambda r: r["pushed_at"], reverse=True)[:SHOWN]
     links = " · ".join(f"[{r['name']}]({r['html_url']})" for r in recent)
     return f"{START}\n{len(repos)} public repositories, {stars} stars in total. Most recently pushed: {links}\n{END}"
 

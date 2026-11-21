@@ -50,5 +50,5 @@ Long-form walkthroughs for all of them: **[aungkaung1928.github.io/projects](htt
 ### Activity (updated daily)
 
 <!-- overview:start -->
-36 public repositories, 45 stars in total. Most recently pushed: [photon-to-torque](https://github.com/AungKaung1928/photon-to-torque) · [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla) · [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl) · [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect) · [mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp) · [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn)
+37 public repositories, 47 stars in total. Most recently pushed: [photon-to-torque](https://github.com/AungKaung1928/photon-to-torque) · [so-arm100-vla](https://github.com/AungKaung1928/so-arm100-vla) · [so-arm100-rl](https://github.com/AungKaung1928/so-arm100-rl) · [mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect) · [mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp) · [mujoco-cube-pose-cnn](https://github.com/AungKaung1928/mujoco-cube-pose-cnn)
 <!-- overview:end -->
