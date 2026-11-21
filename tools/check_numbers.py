@@ -29,8 +29,8 @@ def norm(text):
 
 
 total = missing = 0
-for block in re.split(r"\n(?=\*\*\[|- \*\*\[)", readme):
-    m = re.match(r"(?:- )?\*\*\[([\w.-]+)\]\(https://github.com/[\w.-]+/[\w.-]+\)", block)
+for block in re.split(r"\n(?=\*\*\[|- \*\*\[|\| \*\*\[)", readme):  # list items or table rows
+    m = re.match(r"(?:- |\| )?\*\*\[([\w.-]+)\]\(https://github.com/[\w.-]+/[\w.-]+\)", block)
     if not m:
         continue
     head = block.split("\n")[0]  # an entry may link several repos (so-arm100 family): their READMEs together are the source
