@@ -12,8 +12,6 @@ import sys
 import urllib.request
 from pathlib import Path
 
-path = Path(sys.argv[1] if len(sys.argv) > 1 else "README.md")
-readme = path.read_text(encoding="utf-8").split("\n### Stack")[0]
 HDR = {"Authorization": "Bearer " + os.environ["GH_TOKEN"]} if os.environ.get("GH_TOKEN") else {}  # 60 requests/h without
 
 
@@ -23,6 +21,7 @@ def readme_of(repo):
 
 
 num = re.compile(r"(?<![\w.])\d+(?:\.\d+)?")
+unsigned = re.compile(r"(?<![\w.\-])\d+(?:\.\d+)?")  # norm() turns U+2212 into -
 
 
 def norm(text):
@@ -32,29 +31,38 @@ def norm(text):
 
 def found(n, src):
     """n appears verbatim, or is a stated rounding of a more precise source number (0.911 <- 0.9107)."""
-    if re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", src):
+    if re.search(rf"(?<![\d.]){re.escape(n)}(?!\.?\d)", src):
         return True
+    if "." not in n:  # whole numbers (counts, 6275) must match exactly
+        return False
     places = len(n.partition(".")[2])
     q = Decimal(1).scaleb(-places)
     return any(len(x.partition(".")[2]) > places and Decimal(x).quantize(q, ROUND_HALF_UP) == Decimal(n)
-               for x in num.findall(src))
+               for x in unsigned.findall(src))
 
 
-total = missing = 0
-for block in re.split(r"\n(?=\*\*\[|- \*\*\[|\| \*\*\[)", readme):  # list items or table rows
-    block = block.split("\n### ")[0]  # the last entry of a section must not absorb the next section (PR links carry numbers)
-    m = re.match(r"(?:- |\| )?\*\*\[([\w.-]+)\]\(https://github.com/[\w.-]+/[\w.-]+\)", block)
-    if not m:
-        continue
-    head = block.split("\n")[0]  # an entry may link several repos (so-arm100 family): their READMEs together are the source
-    repos = re.findall(r"\]\(https://github.com/([\w.-]+/[\w.-]+)\)", head)
-    nums = sorted({n for n in num.findall(norm(block)) if re.search(r"\d\.\d|\d{3}", n)})
-    try:
-        src = " ".join(readme_of(r) for r in repos)
-    except Exception as e:  # noqa: BLE001
-        print(f"{m.group(1)}: README not fetched ({e})"); missing += 1; continue
-    gone = [n for n in nums if not found(n, src)]
-    total += len(nums); missing += len(gone)
-    print(f"{m.group(1)}: {len(nums)} numbers, not in repo README: {gone}")
-print(f"profile numbers checked: {total}, missing from repo READMEs: {missing}")
-sys.exit(1 if missing else 0)
+def main():
+    path = Path(sys.argv[1] if len(sys.argv) > 1 else "README.md")
+    readme = path.read_text(encoding="utf-8").split("\n### Stack")[0]
+    total = missing = 0
+    for block in re.split(r"\n(?=\*\*\[|- \*\*\[|\| \*\*\[)", readme):  # list items or table rows
+        block = block.split("\n### ")[0]  # the last entry of a section must not absorb the next section (PR links carry numbers)
+        m = re.match(r"(?:- |\| )?\*\*\[([\w.-]+)\]\(https://github.com/[\w.-]+/[\w.-]+\)", block)
+        if not m:
+            continue
+        head = block.split("\n")[0]  # an entry may link several repos (so-arm100 family): their READMEs together are the source
+        repos = re.findall(r"\]\(https://github.com/([\w.-]+/[\w.-]+)\)", head)
+        nums = sorted({n for n in num.findall(norm(block)) if re.search(r"\d\.\d|\d{3}", n)})
+        try:
+            src = " ".join(readme_of(r) for r in repos)
+        except Exception as e:  # noqa: BLE001
+            print(f"{m.group(1)}: README not fetched ({e})"); missing += 1; continue
+        gone = [n for n in nums if not found(n, src)]
+        total += len(nums); missing += len(gone)
+        print(f"{m.group(1)}: {len(nums)} numbers, not in repo README: {gone}")
+    print(f"profile numbers checked: {total}, missing from repo READMEs: {missing}")
+    sys.exit(1 if missing else 0)
+
+
+if __name__ == "__main__":
+    main()
