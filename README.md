@@ -27,6 +27,7 @@ All projects with walkthroughs: [aungkaung1928.github.io/projects](https://aungk
 ### Open source
 
 Code (open): [LeRobot: SARM subtask annotations written to the right rows](https://github.com/huggingface/lerobot/pull/5423) · [OpenArm dataset: smoothing cutoff applied as given](https://github.com/enactic/openarm_dataset/pull/82)<br>
+Review feedback adopted: [MuJoCo Menagerie contributor guide, contact-exclusion rule](https://github.com/google-deepmind/mujoco_menagerie/pull/372) (merged)<br>
 Curated lists: [awesome_mujoco, microduck-rl](https://github.com/Tadinu/awesome_mujoco/pull/11) (merged) · [best-of-robot-simulators, so-arm100-sim](https://github.com/knmcguire/best-of-robot-simulators/pull/318) (open)
 
 ### Stack
