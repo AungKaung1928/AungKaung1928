@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
-"""Every measured number this README states for a project must appear in the linked repos' own READMEs
+"""Every measured number this README states for a project must appear in the linked repos' own READMEs,
+verbatim or as a rounding of a more precise number there (0.911 for 0.9107)
 (their default branch is the source of truth). Prints the numbers a repo README no longer carries; exit 1 if any.
 usage: python3 tools/check_numbers.py [README.md]   (GH_TOKEN in the environment raises the API rate limit)"""
 import base64
+from decimal import ROUND_HALF_UP, Decimal
 import json
 import os
 import re
@@ -28,6 +30,16 @@ def norm(text):
     return re.sub(r"(?<![\d.])(\d{1,3})[ \u00a0\u2009\u202f](?=\d{3}(?![\d.]))", r"\1", text)  # 62 144 -> 62144, not 0.07 100
 
 
+def found(n, src):
+    """n appears verbatim, or is a stated rounding of a more precise source number (0.911 <- 0.9107)."""
+    if re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", src):
+        return True
+    places = len(n.partition(".")[2])
+    q = Decimal(1).scaleb(-places)
+    return any(len(x.partition(".")[2]) > places and Decimal(x).quantize(q, ROUND_HALF_UP) == Decimal(n)
+               for x in num.findall(src))
+
+
 total = missing = 0
 for block in re.split(r"\n(?=\*\*\[|- \*\*\[|\| \*\*\[)", readme):  # list items or table rows
     block = block.split("\n### ")[0]  # the last entry of a section must not absorb the next section (PR links carry numbers)
@@ -41,7 +53,7 @@ for block in re.split(r"\n(?=\*\*\[|- \*\*\[|\| \*\*\[)", readme):  # list items
         src = " ".join(readme_of(r) for r in repos)
     except Exception as e:  # noqa: BLE001
         print(f"{m.group(1)}: README not fetched ({e})"); missing += 1; continue
-    gone = [n for n in nums if not re.search(rf"(?<![\d.]){re.escape(n)}(?![\d])", src)]
+    gone = [n for n in nums if not found(n, src)]
     total += len(nums); missing += len(gone)
     print(f"{m.group(1)}: {len(nums)} numbers, not in repo README: {gone}")
 print(f"profile numbers checked: {total}, missing from repo READMEs: {missing}")
