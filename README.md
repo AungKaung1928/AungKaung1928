@@ -22,6 +22,10 @@ Robotics software engineer. At work: C++/Python, ROS 2 navigation, mapping and L
 - **[moveit_pickplace_demo](https://github.com/AungKaung1928/moveit_pickplace_demo)** — MoveIt 2 camera-to-grasp loop on a simulated Franka Panda
 - **[fleet_monitoring_ws](https://github.com/AungKaung1928/fleet_monitoring_ws)** — TurtleBot3 fleet telemetry: ROS 2 → Kafka → QuestDB, containerised
 
+### Teaching
+
+- **[Robotics 101](https://robotics-101.vercel.app)** — free interactive course in English, Japanese and Burmese: how a robot starts up, TF, LiDAR, mapping, and reaching a goal with Nav2 ([code](https://github.com/AungKaung1928/robotics-101))
+
 All projects with walkthroughs: [aungkaung1928.github.io/projects](https://aungkaung1928.github.io/projects/)
 
 ### Open source
