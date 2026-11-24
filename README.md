@@ -1,6 +1,6 @@
 ## Aung Kaung Myat
 
-Robotics software engineer. At work: C++/Python, ROS 2 navigation, mapping and LiDAR on real mobile robots. Robot learning is personal work: MuJoCo simulation on a laptop CPU, every policy measured against a baseline. Each number below is stated in its repo's README, with seeds, hardware and whether it is simulation.
+Robotics software engineer. At work: C++/Python, ROS 2 navigation, mapping and LiDAR on real mobile robots. Robot learning is personal work: MuJoCo simulation on a laptop CPU, every policy measured against a baseline. Each number below is stated in its repo's README, with the conditions it was measured under.
 
 ### Start here
 
@@ -27,7 +27,7 @@ All projects with walkthroughs: [aungkaung1928.github.io/projects](https://aungk
 ### Open source
 
 Code (open): [LeRobot: SARM subtask annotations written to the right rows](https://github.com/huggingface/lerobot/pull/5423) · [OpenArm dataset: smoothing cutoff applied as given](https://github.com/enactic/openarm_dataset/pull/82)<br>
-Review feedback incorporated by a maintainer: fixed-base `filterparent` correction, credited in [MuJoCo Menagerie AGENTS.md, #372](https://github.com/google-deepmind/mujoco_menagerie/pull/372) (merged)<br>
+Review feedback incorporated by a maintainer: fixed-base `filterparent` correction, credited in the description of [MuJoCo Menagerie #372](https://github.com/google-deepmind/mujoco_menagerie/pull/372) (merged)<br>
 Curated lists: [awesome_mujoco, microduck-rl](https://github.com/Tadinu/awesome_mujoco/pull/11) (merged) · [best-of-robot-simulators, so-arm100-sim](https://github.com/knmcguire/best-of-robot-simulators/pull/318) (open)
 
 ### Stack
