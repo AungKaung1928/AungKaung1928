@@ -30,6 +30,7 @@ def norm(text):
 
 total = missing = 0
 for block in re.split(r"\n(?=\*\*\[|- \*\*\[|\| \*\*\[)", readme):  # list items or table rows
+    block = block.split("\n### ")[0]  # the last entry of a section must not absorb the next section (PR links carry numbers)
     m = re.match(r"(?:- |\| )?\*\*\[([\w.-]+)\]\(https://github.com/[\w.-]+/[\w.-]+\)", block)
     if not m:
         continue
