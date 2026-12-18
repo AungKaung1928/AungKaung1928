@@ -7,6 +7,7 @@ Robotics software engineer. At work: C++/Python, ROS 2 navigation, mapping and L
 | Project | Shows | Result |
 |---|---|---|
 | **[so-arm100-sim](https://github.com/AungKaung1928/so-arm100-sim)** · [rl](https://github.com/AungKaung1928/so-arm100-rl) · [il](https://github.com/AungKaung1928/so-arm100-il) · [vla](https://github.com/AungKaung1928/so-arm100-vla) | Building and evaluating a policy: one arm bench, PPO, imitation, language | Cube lift from the camera: ACT-style 0.77 vs behaviour cloning 0.05, same 200 demos; 1 training seed, 5 eval seeds, sim only |
+| **[camera-lidar-perception](https://github.com/AungKaung1928/camera-lidar-perception)** | Sensor fusion on real data: how much LiDAR-to-camera calibration error matters, and a label-free check that detects it | Real KITTI drive, 154 frames: 1 deg yaw shifts projected points 14.3-15.5 px; the edge check flags it in 100 % of frames, but only 71 % for roll |
 | **[mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp)** | Correct, fast C++: the biped env in C++17 threads, drop-in for the Python trainer | Bit-identical to Python (6,275 / 6,275 observations); 1.93x its env-steps/s at 8 workers, one laptop |
 | **[TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer)** | Diagnosing failures: TF anomaly detector, SLAM, Nav2 patrol, keepout costmap plugin | 12 patrol goals, 0 aborts: recorded Gazebo observation, two 50 s windows (TurtleBot3, sim) |
 
