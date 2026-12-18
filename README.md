@@ -6,16 +6,16 @@ Robotics software engineer. I work on autonomous navigation, mapping and 3D LiDA
 
 - **[camera-lidar-perception](https://github.com/AungKaung1928/camera-lidar-perception)**: calibration error on real KITTI data; 1° of yaw shifts projected points 14.3–15.5 px
 - **[TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer)**: ROS 2 SLAM, Nav2 patrol, TF anomaly detector; 12 of 12 goals in Gazebo
-- **[so-arm100-il](https://github.com/AungKaung1928/so-arm100-il)**: imitation learning on a simulated arm; ACT-style 0.77 vs 0.05 lift success for BC
-- **[mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp)**: C++17 MuJoCo env, bit-identical to Python (6,275 / 6,275), 1.93x faster
+- **[so-arm100-il](https://github.com/AungKaung1928/so-arm100-il)**: imitation learning on a simulated arm; ACT-style 0.77 vs BC 0.05 lift success in one training run; 0.12–0.92 across 6 seeds
+- **[mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp)**: C++17 MuJoCo env, 1.93x Python throughput at 8 workers, 6,275 / 6,275 observations bit-identical
 - **[mujoco-clutter-detect](https://github.com/AungKaung1928/mujoco-clutter-detect)**: synthetic-data detector, 0.91 mAP; INT8 1.38 ms on one CPU thread
-- **[robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit)**: finds bad demos in public real-robot LeRobot datasets
+- **[robot-demo-audit](https://github.com/AungKaung1928/robot-demo-audit)**: bad demos in public real-robot LeRobot data; offline, command lag raises prediction error, dropping the 5 flagged demos changes little
 
 ### Learning apps
 
 [Robotics 101](https://robotics-101.vercel.app) · [Hello Physical AI](https://hello-physical-ai.vercel.app) (English, Japanese, Burmese)
 
-### Open source, under review
+### Open-source contributions: open PRs
 
 [LeRobot](https://github.com/huggingface/lerobot/pull/5423) · [OpenArm](https://github.com/enactic/openarm_dataset/pull/82) · [BOP Toolkit](https://github.com/thodan/bop_toolkit/pull/232) · [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/387) · [mink](https://github.com/kevinzakka/mink/pull/215)
 
