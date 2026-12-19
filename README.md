@@ -13,7 +13,7 @@ Robotics software engineer. I work on autonomous navigation, mapping and 3D LiDA
 
 ### Learning apps
 
-[Robotics 101](https://robotics-101.vercel.app) · [Hello Physical AI](https://hello-physical-ai.vercel.app) (English, Japanese, Burmese)
+[Robotics 101](https://robotics-101.vercel.app) · [Hello Physical AI](https://hello-physical-ai.vercel.app) (English, Japanese)
 
 ### Open-source contributions: open PRs
 
