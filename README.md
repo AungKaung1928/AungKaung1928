@@ -17,6 +17,8 @@ Robotics software engineer. I work on autonomous navigation, mapping and 3D LiDA
 
 ### Open-source contributions
 
-PRs (open): [LeRobot](https://github.com/huggingface/lerobot/pull/5423) · [LeRobot](https://github.com/huggingface/lerobot/pull/5775) · [OpenArm](https://github.com/enactic/openarm_dataset/pull/82) · [BOP Toolkit](https://github.com/thodan/bop_toolkit/pull/232) · [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/387) · [mink](https://github.com/kevinzakka/mink/pull/215)
+PRs (open): [LeRobot](https://github.com/huggingface/lerobot/pull/5423) · [LeRobot](https://github.com/huggingface/lerobot/pull/5775) · [OpenArm](https://github.com/enactic/openarm_dataset/pull/82) · [BOP Toolkit](https://github.com/thodan/bop_toolkit/pull/232) · [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/387) · [TIER IV perception evaluation](https://github.com/tier4/autoware_perception_evaluation/pull/302)
+
+Merged: [mink #215](https://github.com/kevinzakka/mink/pull/215), joint-limit error check with test
 
 [Portfolio](https://aungkaung1928.github.io) · [LinkedIn](https://www.linkedin.com/in/aung-kaung-myat-30943a215/)
