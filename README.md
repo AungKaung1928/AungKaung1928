@@ -4,7 +4,7 @@ Robotics software engineer. I work on autonomous navigation, mapping and 3D LiDA
 
 ### Selected projects
 
-- **[camera-lidar-perception](https://github.com/AungKaung1928/camera-lidar-perception)**: calibration error on real KITTI data; 1° of yaw shifts projected points 14.3–15.5 px
+- **[camera-lidar-perception](https://github.com/AungKaung1928/camera-lidar-perception)**: calibration error on real KITTI data; 1° of yaw shifts projected points 14.3–15.6 px
 - **[TF-Transform-Explorer](https://github.com/AungKaung1928/TF-Transform-Explorer)**: ROS 2 SLAM, Nav2 patrol, TF anomaly detector; 12 of 12 goals in Gazebo
 - **[so-arm100-il](https://github.com/AungKaung1928/so-arm100-il)**: imitation learning on a simulated arm; ACT-style 0.77 vs BC 0.05 lift success in one training run; 0.12–0.92 across 6 seeds
 - **[mujoco-vecenv-cpp](https://github.com/AungKaung1928/mujoco-vecenv-cpp)**: C++17 MuJoCo env, 1.93x Python throughput at 8 workers, 6,275 / 6,275 observations bit-identical
