@@ -17,7 +17,7 @@ Robotics software engineer. I work on autonomous navigation, mapping and 3D LiDA
 
 ### Open-source contributions
 
-PRs (open): [LeRobot](https://github.com/huggingface/lerobot/pull/5423) · [LeRobot](https://github.com/huggingface/lerobot/pull/5775) · [BOP Toolkit](https://github.com/thodan/bop_toolkit/pull/232) · [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/387) · [TIER IV perception evaluation](https://github.com/tier4/autoware_perception_evaluation/pull/302) · [py123d](https://github.com/kesai-labs/py123d/pull/225) · [OpenArm dataset](https://github.com/enactic/openarm_dataset/pull/84) · [Autonomous Vehicle Control Beginners Guide](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/675)
+PRs (open): [LeRobot](https://github.com/huggingface/lerobot/pull/5423) · [LeRobot](https://github.com/huggingface/lerobot/pull/5775) · [BOP Toolkit](https://github.com/thodan/bop_toolkit/pull/232) · [Gymnasium-Robotics](https://github.com/Farama-Foundation/Gymnasium-Robotics/pull/387) · [TIER IV perception evaluation](https://github.com/tier4/autoware_perception_evaluation/pull/302) · [TIER IV perception evaluation](https://github.com/tier4/autoware_perception_evaluation/pull/310) · [py123d](https://github.com/kesai-labs/py123d/pull/225) · [OpenArm dataset](https://github.com/enactic/openarm_dataset/pull/84) · [Autonomous Vehicle Control Beginners Guide](https://github.com/ShisatoYano/AutonomousVehicleControlBeginnersGuide/pull/675)
 
 Merged: [mink #215](https://github.com/kevinzakka/mink/pull/215), joint-limit error check with test · [OpenArm dataset #82](https://github.com/enactic/openarm_dataset/pull/82), smoothing cutoff applied as given, with test
 
