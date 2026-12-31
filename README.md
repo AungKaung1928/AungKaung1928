@@ -21,4 +21,4 @@ I contribute bug fixes with tests to robotics projects, including [TIER IV Nebul
 
 [All my pull requests](https://github.com/search?q=author%3AAungKaung1928+type%3Apr+-user%3AAungKaung1928&type=pullrequests)
 
-[Portfolio](https://aungkaung1928.github.io) · [LinkedIn](https://www.linkedin.com/in/aung-kaung-myat-30943a215/)
+[Portfolio](https://aungkaung1928.github.io) · [LinkedIn](https://www.linkedin.com/in/aung-kaung-myat-30943a215/) · [Zenn](https://zenn.dev/aungkaung1928) · [Qiita](https://qiita.com/AungKaung1928)
